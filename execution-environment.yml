@@ -1,0 +1,32 @@
+---
+version: 3
+
+images:
+  base_image:
+    name: quay.io/aap/ansible-automation-platform-devel/de-supported-rhel9:latest
+
+additional_build_files:
+  - src: ansible-eda-2.11.0.tar.gz
+    dest: configs
+
+dependencies:
+  galaxy: requirements.yml
+  python_interpreter:
+    package_system: python311
+  system:
+    - pkgconfig [platform:rpm]
+    - systemd-devel [platform:rpm]
+    - gcc [platform:rpm]
+    - python3.12-devel [platform:rpm]
+    - python3.11-devel [platform:rpm]
+
+options:
+  package_manager_path: /usr/bin/microdnf
+
+additional_build_steps:
+  append_base:
+    - RUN rm -rf /usr/lib64/python3.12/site-packages/cryptography* /usr/lib64/python3.12/site-packages/cffi* /usr/lib/python3.12/site-packages/cryptography* /usr/lib/python3.12/site-packages/cffi*
+  append_final:
+    - RUN python3.11 -m ensurepip && python3.11 -m pip install kubernetes>=12.0.0
+    # Workaround for https://issues.redhat.com/browse/AAP-32856
+    - ENV PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.11/site-packages:/usr/local/lib64/python3.11/site-packages
