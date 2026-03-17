@@ -17,12 +17,20 @@
 
     - name: Pod Running
       condition: event.type == "MODIFIED" and event.resource.status.phase == "Running"
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.resource.metadata.name
       action:
         debug:
           msg: "Pod {{ event.resource.metadata.name }} is now running"
 
     - name: Pod Failed
       condition: event.type == "MODIFIED" and event.resource.status.phase == "Failed"
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.resource.metadata.name
       action:
         debug:
           msg: "Pod {{ event.resource.metadata.name }} failed"
