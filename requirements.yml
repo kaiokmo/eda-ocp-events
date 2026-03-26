@@ -2,3 +2,5 @@
 collections:
   - name: /build/configs/ansible-eda-2.11.0.tar.gz
     type: file
+  - name: /build/configs/kubernetes-core-7.0.0-dev0.tar.gz
+    type: file

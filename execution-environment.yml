@@ -8,6 +8,8 @@ images:
 additional_build_files:
   - src: ansible-eda-2.11.0.tar.gz
     dest: configs
+  - src: kubernetes-core-7.0.0-dev0.tar.gz
+    dest: configs
 
 dependencies:
   galaxy: requirements.yml
