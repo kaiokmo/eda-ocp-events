@@ -4,3 +4,5 @@ collections:
     type: file
   - name: /build/configs/kubernetes-core-7.0.0-dev0.tar.gz
     type: file
+  - name: /build/configs/sabre1041-eda-1.0.2.tar.gz
+    type: file

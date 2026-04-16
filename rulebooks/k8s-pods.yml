@@ -2,7 +2,7 @@
 - name: Watch OpenShift Pod Events
   hosts: all
   sources:
-    - kubernetes.core.k8s:
+    - sabre1041.eda.k8s:
         api_version: v1
         kind: Pod
         namespace: aap

@@ -10,6 +10,8 @@ additional_build_files:
     dest: configs
   - src: kubernetes-core-7.0.0-dev0.tar.gz
     dest: configs
+  - src: sabre1041-eda-1.0.2.tar.gz
+    dest: configs
 
 dependencies:
   galaxy: requirements.yml
